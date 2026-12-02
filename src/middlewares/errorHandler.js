@@ -16,6 +16,20 @@ module.exports = (err, req, res, next) => {
     message = `This ${field} already exists.`;
   }
 
+  //* Falsche Eingaben (Mongoose) sind Fehler des Clients -> 400:
+  if (err.name === "ValidationError") {
+    statusCode = 400;
+    message = Object.values(err.errors)
+      .map((e) => (e.name === "CastError" ? `Invalid ${e.path}.` : e.message))
+      .join(" ");
+  }
+
+  //* Ungueltige ID o. ae. (z. B. /products/abc):
+  if (err.name === "CastError") {
+    statusCode = 400;
+    message = `Invalid ${err.path}.`;
+  }
+
   return res.status(statusCode).send({
     error: true,
     message,

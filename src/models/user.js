@@ -5,6 +5,7 @@
 
 const { mongoose } = require("../configs/dbConnection");
 const passwordEncrypt = require("../helpers/passwordEncrypt");
+const { BadRequestError } = require("../errors/customError");
 /* ------------------------------------------------------- */
 
 const UserSchema = new mongoose.Schema(
@@ -67,12 +68,12 @@ const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&.]).{8,}$/;
 
 function validateAndEncrypt(data) {
   if (data.email && !emailRegex.test(data.email)) {
-    throw new Error("Email is not valid");
+    throw new BadRequestError("Email is not valid");
   }
 
   if (data.password) {
     if (!passwordRegex.test(data.password)) {
-      throw new Error(
+      throw new BadRequestError(
         "Password must be at least 8 characters long, including one lowercase letter, one uppercase letter, one number and one special character."
       );
     }
@@ -85,7 +86,7 @@ UserSchema.pre("save", function (next) {
   //* Nur verschlüsseln, wenn das Passwort neu oder geändert ist:
   if (!this.isModified("password")) {
     if (this.email && !emailRegex.test(this.email))
-      return next(new Error("Email is not valid"));
+      return next(new BadRequestError("Email is not valid"));
     return next();
   }
   try {

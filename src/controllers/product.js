@@ -4,7 +4,10 @@
 -------------------------------------------------*/
 
 const Product = require("../models/product");
+const Purchase = require("../models/purchase");
+const Sale = require("../models/sale");
 const { NotFoundError } = require("../errors/customError");
+const { ensureNotInUse } = require("../helpers/ensureNotInUse");
 
 //* Statt nur der IDs auch die Namen von Kategorie und Marke mitschicken:
 const populate = [
@@ -68,6 +71,13 @@ module.exports = {
 
   //* DELETE /products/:id
   delete: async (req, res) => {
+    //* Nicht loeschen, solange es Einkaeufe/Verkaeufe gibt:
+    const filter = { productId: req.params.id };
+    await ensureNotInUse([
+      { model: Purchase, filter, label: "purchases" },
+      { model: Sale, filter, label: "sales" },
+    ]);
+
     const data = await Product.deleteOne({ _id: req.params.id });
 
     res.status(data.deletedCount ? 204 : 404).send({
