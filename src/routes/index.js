@@ -18,5 +18,8 @@ router.use("/firms", require("./firm"));
 //* brands:
 router.use("/brands", require("./brand"));
 
+//* categories:
+router.use("/categories", require("./category"));
+
 /* ------------------------------------------------------- */
 module.exports = router;
