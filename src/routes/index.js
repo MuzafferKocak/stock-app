@@ -15,5 +15,8 @@ router.use("/users", require("./user"));
 //* firms:
 router.use("/firms", require("./firm"));
 
+//* brands:
+router.use("/brands", require("./brand"));
+
 /* ------------------------------------------------------- */
 module.exports = router;
