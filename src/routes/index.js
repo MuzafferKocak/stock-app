@@ -27,5 +27,8 @@ router.use("/products", require("./product"));
 //* purchases:
 router.use("/purchases", require("./purchase"));
 
+//* sales:
+router.use("/sales", require("./sale"));
+
 /* ------------------------------------------------------- */
 module.exports = router;
