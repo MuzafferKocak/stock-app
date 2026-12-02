@@ -12,10 +12,6 @@ module.exports = (err, req, res, next) => {
     error: true,
     message: err.message,
     cause: err.cause,
-    //* Details nur lokal anzeigen, nicht online:
-    ...(process.env.NODE_ENV === "development" && {
-      body: req.body,
-      stack: err.stack,
-    }),
+    //* Kein body/stack in Antworten: verraten interne Details.
   });
 };

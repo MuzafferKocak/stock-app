@@ -12,5 +12,8 @@ router.use("/auth", require("./auth"));
 //* users:
 router.use("/users", require("./user"));
 
+//* firms:
+router.use("/firms", require("./firm"));
+
 /* ------------------------------------------------------- */
 module.exports = router;
