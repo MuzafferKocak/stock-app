@@ -4,7 +4,11 @@
 -------------------------------------------------*/
 
 const Brand = require("../models/brand");
+const Product = require("../models/product");
+const Purchase = require("../models/purchase");
+const Sale = require("../models/sale");
 const { NotFoundError } = require("../errors/customError");
+const { ensureNotInUse } = require("../helpers/ensureNotInUse");
 
 module.exports = {
   //* GET /brands
@@ -55,6 +59,14 @@ module.exports = {
 
   //* DELETE /brands/:id
   delete: async (req, res) => {
+    //* Nicht loeschen, solange die Marke noch benutzt wird:
+    const filter = { brandId: req.params.id };
+    await ensureNotInUse([
+      { model: Product, filter, label: "products" },
+      { model: Purchase, filter, label: "purchases" },
+      { model: Sale, filter, label: "sales" },
+    ]);
+
     const data = await Brand.deleteOne({ _id: req.params.id });
 
     res.status(data.deletedCount ? 204 : 404).send({

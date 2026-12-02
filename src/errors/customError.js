@@ -41,7 +41,16 @@ class ForbiddenError extends Error {
   }
 }
 
+class ConflictError extends Error {
+  name = "ConflictError";
+  statusCode = StatusCodes.CONFLICT;
+  constructor(message = "Conflict with existing data") {
+    super(message);
+  }
+}
+
 module.exports = {
+  ConflictError,
   BadRequestError,
   NotFoundError,
   CustomError,

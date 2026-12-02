@@ -4,7 +4,9 @@
 -------------------------------------------------*/
 
 const Firm = require("../models/firm");
+const Purchase = require("../models/purchase");
 const { NotFoundError } = require("../errors/customError");
+const { ensureNotInUse } = require("../helpers/ensureNotInUse");
 
 module.exports = {
   //* GET /firms
@@ -55,6 +57,11 @@ module.exports = {
 
   //* DELETE /firms/:id
   delete: async (req, res) => {
+    //* Nicht loeschen, solange es Einkaeufe von dieser Firma gibt:
+    await ensureNotInUse([
+      { model: Purchase, filter: { firmId: req.params.id }, label: "purchases" },
+    ]);
+
     const data = await Firm.deleteOne({ _id: req.params.id });
 
     res.status(data.deletedCount ? 204 : 404).send({

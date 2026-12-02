@@ -4,7 +4,9 @@
 -------------------------------------------------*/
 
 const Category = require("../models/category");
+const Product = require("../models/product");
 const { NotFoundError } = require("../errors/customError");
+const { ensureNotInUse } = require("../helpers/ensureNotInUse");
 
 module.exports = {
   //* GET /categories
@@ -55,6 +57,11 @@ module.exports = {
 
   //* DELETE /categories/:id
   delete: async (req, res) => {
+    //* Nicht loeschen, solange es Produkte in dieser Kategorie gibt:
+    await ensureNotInUse([
+      { model: Product, filter: { categoryId: req.params.id }, label: "products" },
+    ]);
+
     const data = await Category.deleteOne({ _id: req.params.id });
 
     res.status(data.deletedCount ? 204 : 404).send({
