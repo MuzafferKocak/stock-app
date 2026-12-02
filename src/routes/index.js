@@ -21,5 +21,8 @@ router.use("/brands", require("./brand"));
 //* categories:
 router.use("/categories", require("./category"));
 
+//* products:
+router.use("/products", require("./product"));
+
 /* ------------------------------------------------------- */
 module.exports = router;
