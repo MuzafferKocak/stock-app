@@ -2,6 +2,9 @@
 
 Eine Full-Stack-Lagerverwaltung: Nutzer verwalten Firmen, Marken, Produkte, Einkäufe und Verkäufe. Der Lagerbestand wird bei jedem Einkauf und Verkauf automatisch angepasst und kann nie unter 0 fallen. Frontend (React) und Backend (Node.js/Express/MongoDB) liegen in diesem Repository.
 
+- **Live-Demo:** https://my-stock-flame.vercel.app
+- **API:** https://stock-app-zeta-liard.vercel.app
+
 ## Aufbau
 
 | Ordner | Inhalt | Technik |
@@ -18,6 +21,8 @@ Eine Full-Stack-Lagerverwaltung: Nutzer verwalten Firmen, Marken, Produkte, Eink
 - Löschsperre: Was noch verwendet wird (z. B. eine Marke mit Produkten), kann nicht gelöscht werden
 - Verständliche Fehlermeldungen, keine Technik-Details nach außen
 - Modernes, responsives Design für Desktop und Handy
+
+Beide Teile werden auf Vercel bereitgestellt.
 
 ## Lokal starten
 
