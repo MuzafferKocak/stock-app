@@ -1,0 +1,23 @@
+{
+  "name": "mystockapi",
+  "title": "MY STOCK API",
+  "version": "1.0.0",
+  "description": "Stock Management System",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "seed:categories": "node src/configs/seedCategories.js"
+  },
+  "keywords": [],
+  "author": "MeK",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-async-errors": "^3.1.1",
+    "http-status-codes": "^2.3.0",
+    "mongoose": "^8.9.4"
+  }
+}
